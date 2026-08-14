@@ -1,0 +1,15 @@
+- name: Add hosts to /etc/hosts
+  hosts: all
+  become: yes
+  vars:
+    hosts: "[]"
+  tasks:
+    - name: Ensure the host entry exists
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: '^.*\s{{ item.name }}\s*$'
+        line: "{{ item.ip }} {{ item.name }}"
+        state: present
+        backup: yes
+      loop: "{{ hosts | from_yaml }}"
+      when: survey_hosts | from_yaml | length > 0
