@@ -13,3 +13,9 @@
         backup: yes
       loop: "{{ hosts | from_yaml }}"
       when: survey_hosts | from_yaml | length > 0
+ 
+  handlers:
+    - name: Restart dnsmasq
+      ansible.builtin.systemd_service:
+        name: dnsmasq.service
+        state: restarted
