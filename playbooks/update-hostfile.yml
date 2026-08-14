@@ -12,7 +12,7 @@
         state: present
         backup: yes
       loop: "{{ hosts | from_yaml }}"
-      when: survey_hosts | from_yaml | length > 0
+      when: hosts | from_yaml | length > 0
  
   handlers:
     - name: Restart dnsmasq
